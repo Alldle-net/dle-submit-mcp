@@ -504,3 +504,35 @@ export const theWordFinder: Directory = {
 	check: (context) => lookOnPage(context, 'https://api.thewordfinder.com/daily-games/games', 'The Word Finder\'s library'),
 	verified: '2026-11-24'
 };
+
+export const dailyList: Directory = {
+	id: 'daily-list',
+	name: 'Daily List',
+	url: 'https://dailylist.games',
+	submitUrl: 'https://dailylist.games/submit',
+	method: 'form',
+	account: false,
+	cost: 'free',
+	captcha: false,
+	about: 'Hand-checked daily browser games grouped by play time.',
+	scope: 'The daily round must be free to play in a browser without signing in. Paid extras are fine.',
+	fields: [
+		{ source: 'name', label: 'Game name', required: true, maxLength: 100 },
+		{ source: 'url', label: 'Game URL', required: true, maxLength: 500 },
+		{
+			source: 'imageUrl',
+			label: 'Logo or screenshot URL (optional)',
+			required: false,
+			maxLength: 900,
+			note: 'Including an image gives Daily List permission to display it.'
+		},
+		{ source: 'contactEmail', label: 'Your email (required)', required: true, maxLength: 254 },
+		{ source: 'description', label: 'Anything else? (optional)', required: false, maxLength: 1800 }
+	],
+	steps: [
+		'Open https://dailylist.games/submit and enter the game name, direct play link and your email.',
+		'Add any optional details, choose how you found Daily List if you wish, then click "Submit game".'
+	],
+	tips: ['Submissions are reviewed weekly. A submission does not guarantee a listing.'],
+	verified: '2026-12-22'
+};
