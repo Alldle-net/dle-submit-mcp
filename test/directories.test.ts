@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { withTable } from '../scripts/readme.ts';
 import { DIRECTORIES, findDirectory } from '../src/directories/index.ts';
+import { prepareSubmission } from '../src/prepare.ts';
 
 /**
  * The order is set by hand: a change to it has to be deliberate, so it is pinned
@@ -35,7 +36,8 @@ const ORDER = [
 	'goldles',
 	'sportsdle',
 	'dles-io',
-	'wordleverse'
+	'wordleverse',
+	'daily-list'
 ];
 
 describe('the directory list', () => {
@@ -76,6 +78,16 @@ describe('the directory list', () => {
 			if (directory.method === 'email') assert.ok(directory.email, `${directory.id} needs its address`);
 			assert.match(directory.verified, /^\d{4}-\d{2}-\d{2}$/, directory.id);
 		}
+	});
+
+	it('prepares Daily List for manual submission and flags a missing email', () => {
+		const directory = findDirectory('daily-list');
+		const game = { name: 'Example', url: 'https://example.com/' };
+		const prepared = prepareSubmission(directory, game);
+		assert.equal(prepared.directory.submitUrl, 'https://dailylist.games/submit');
+		assert.equal(prepared.sendsAutomatically, false);
+		assert.deepEqual(prepared.missing, ['Your email (required)']);
+		assert.deepEqual(prepareSubmission(directory, { ...game, contactEmail: 'maker@example.com' }).missing, []);
 	});
 
 	it('matches the README table', () => {
