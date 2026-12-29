@@ -95,6 +95,7 @@ In the order the server goes through them.
 | 24 | [Sportsdle's dle list](https://www.sportsdle.com/dle-games) | Web form | Paid | sports games only |
 | 25 | [dles.io](https://dles.io) | Web form | Free | account |
 | 26 | [Wordleverse](https://wordleverse.net) | Web form | Free |   |
+| 27 | [Daily List](https://dailylist.games) | Web form | Free | The daily round must be free to play in a browser without signing in. Paid extras are fine. |
 <!-- directories:end -->
 
 Missing one? See [Adding a directory](#adding-a-directory).

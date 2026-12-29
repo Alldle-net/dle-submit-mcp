@@ -5,6 +5,7 @@ import {
 	alldleGames,
 	awesomeWordle,
 	dailyGameList,
+	dailyList,
 	dleGames,
 	dleHunt,
 	dlegamesOrg,
@@ -56,7 +57,8 @@ export const DIRECTORIES: readonly Directory[] = [
 	goldles,
 	sportsdle,
 	dlesIo,
-	wordleverse
+	wordleverse,
+	dailyList
 ];
 
 export class UnknownDirectoryError extends Error {}
